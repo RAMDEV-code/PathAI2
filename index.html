@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathAI - Futuristic AI-Powered Career Operating System</title>
+    <meta name="description" content="Discover careers, learn skills, build projects, earn certifications, track progress, and unlock opportunities with PathAI, your AI Career OS.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Background Canvas for futuristic particles -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Toast notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main App Layout Wrapper -->
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <div class="logo-wrapper">
+                    <div class="logo-icon">
+                        <i data-lucide="compass" class="glow-icon"></i>
+                    </div>
+                    <span class="logo-text">Path<span class="gold-text">AI</span></span>
+                </div>
+                <button class="close-sidebar-btn" id="close-sidebar-btn">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <!-- User Brief Status Info (Duolingo/Notion inspired) -->
+            <div class="sidebar-profile-card">
+                <div class="profile-avatar-wrapper">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100" alt="User Profile" class="profile-avatar">
+                    <span class="online-indicator"></span>
+                </div>
+                <div class="profile-details">
+                    <h4 class="profile-name">Devin Alabi</h4>
+                    <span class="profile-level-badge">Lvl 5 Builder</span>
+                </div>
+                <div class="profile-xp-summary">
+                    <div class="xp-text-wrapper">
+                        <span>XP: 2,450 / 3,000</span>
+                        <span class="gold-text">81%</span>
+                    </div>
+                    <div class="xp-bar-container">
+                        <div class="xp-bar-fill" style="width: 81%"></div>
+                    </div>
+                    <div class="streak-mini">
+                        <i data-lucide="flame" class="streak-icon"></i>
+                        <span><strong>12 Days</strong> Streak</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#dashboard" class="nav-link active" data-view="dashboard">
+                            <i data-lucide="layout-dashboard"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#ai-assistant" class="nav-link" data-view="ai-assistant">
+                            <i data-lucide="bot"></i>
+                            <span>AI Assistant</span>
+                            <span class="badge badge-accent">Live</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#career-simulator" class="nav-link" data-view="career-simulator">
+                            <i data-lucide="sliders"></i>
+                            <span>Career Simulator</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#learning-hub" class="nav-link" data-view="learning-hub">
+                            <i data-lucide="book-open"></i>
+                            <span>Learning Hub</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#projects" class="nav-link" data-view="projects">
+                            <i data-lucide="terminal"></i>
+                            <span>Projects</span>
+                            <span class="badge badge-xp">+XP</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#certifications" class="nav-link" data-view="certifications">
+                            <i data-lucide="award"></i>
+                            <span>Certifications</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#progress-tracker" class="nav-link" data-view="progress-tracker">
+                            <i data-lucide="trending-up"></i>
+                            <span>Progress Tracker</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#opportunities" class="nav-link" data-view="opportunities">
+                            <i data-lucide="briefcase"></i>
+                            <span>Opportunities</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#community" class="nav-link" data-view="community">
+                            <i data-lucide="users"></i>
+                            <span>Community</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings" class="nav-link" data-view="settings">
+                            <i data-lucide="settings"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p class="copyright">PathAI v2.6.0</p>
+                <div class="theme-switcher-compact">
+                    <button class="theme-btn active" id="theme-dark-btn" title="Dark Mode"><i data-lucide="moon"></i></button>
+                    <button class="theme-btn" id="theme-light-btn" title="Light Mode"><i data-lucide="sun"></i></button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="app-workspace">
+            
+            <!-- Top Workspace Header -->
+            <header class="workspace-header">
+                <div class="header-left">
+                    <button class="mobile-toggle-btn" id="mobile-toggle-btn">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <h1 class="view-title" id="current-view-title">Dashboard</h1>
+                </div>
+                
+                <div class="header-right">
+                    <!-- Streak HUD -->
+                    <div class="hud-item streak-hud" title="Your learning streak">
+                        <i data-lucide="flame" class="streak-icon active-streak animate-pulse"></i>
+                        <span class="hud-value" id="header-streak-count">12 Days</span>
+                    </div>
+
+                    <!-- XP HUD -->
+                    <div class="hud-item xp-hud" title="Your total Experience Points">
+                        <i data-lucide="sparkles" class="xp-icon"></i>
+                        <span class="hud-value" id="header-xp-count">2,450 XP</span>
+                    </div>
+
+                    <!-- Notifications Dropdown -->
+                    <div class="header-action-dropdown">
+                        <button class="action-btn" id="notifications-btn" title="Notifications">
+                            <i data-lucide="bell"></i>
+                            <span class="badge-dot"></span>
+                        </button>
+                        <div class="dropdown-panel" id="notifications-panel">
+                            <div class="dropdown-header">
+                                <h3>Alerts</h3>
+                                <button class="clear-btn">Clear All</button>
+                            </div>
+                            <ul class="notification-list">
+                                <li class="notification-item unread">
+                                    <div class="noti-icon"><i data-lucide="award" class="green-text"></i></div>
+                                    <div class="noti-content">
+                                        <p>Your AI Project Review for "Portfolio Website" is ready! Check recommendations.</p>
+                                        <span class="noti-time">2 mins ago</span>
+                                    </div>
+                                </li>
+                                <li class="notification-item unread">
+                                    <div class="noti-icon"><i data-lucide="briefcase" class="gold-text"></i></div>
+                                    <div class="noti-content">
+                                        <p>New Opportunity Matched: **Remote Frontend Intern** (Match Score: 94%).</p>
+                                        <span class="noti-time">1 hr ago</span>
+                                    </div>
+                                </li>
+                                <li class="notification-item">
+                                    <div class="noti-icon"><i data-lucide="flame" class="orange-text"></i></div>
+                                    <div class="noti-content">
+                                        <p>12-Day Streak Achieved! Keep it up tomorrow to secure your bonus multiplier.</p>
+                                        <span class="noti-time">1 day ago</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Profile quick dropdown -->
+                    <div class="profile-quick-trigger" id="profile-dropdown-trigger">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100" alt="Devin Alabi" class="avatar-sm">
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Workspace Body -->
+            <div class="workspace-body">
+
+                <!-- 1. DASHBOARD VIEW -->
+                <section id="view-dashboard" class="workspace-section active">
+                    
+                    <!-- HERO SECTION -->
+                    <div class="dashboard-hero-card glass-panel">
+                        <div class="hero-glow-orb"></div>
+                        <div class="hero-grid">
+                            <div class="hero-text-side">
+                                <div class="badge-pill mb-15">
+                                    <i data-lucide="sparkles" class="green-text animate-pulse"></i>
+                                    <span>AI Career OS Version 2.6 Active</span>
+                                </div>
+                                <h1 class="hero-headline">Your AI-Powered <br><span class="gradient-text-green">Career Operating System</span></h1>
+                                <p class="hero-subheadline">Discover careers, learn skills, build projects, earn certifications, track progress, and unlock opportunities—all in one integrated system.</p>
+                                <div class="hero-actions">
+                                    <button class="btn btn-primary btn-glow nav-trigger-btn" data-target="career-simulator">
+                                        <span>Start Journey</span>
+                                        <i data-lucide="arrow-right"></i>
+                                    </button>
+                                    <button class="btn btn-secondary nav-trigger-btn" data-target="ai-assistant">
+                                        <i data-lucide="bot"></i>
+                                        <span>Talk to PathAI</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="hero-visual-side">
+                                <!-- Interactive AI Core Visualizer -->
+                                <div class="ai-visual-container">
+                                    <div class="ai-orbit-circle outer-orbit"></div>
+                                    <div class="ai-orbit-circle middle-orbit"></div>
+                                    <div class="ai-orbit-circle inner-orbit"></div>
+                                    <div class="ai-center-core">
+                                        <i data-lucide="cpu" class="ai-core-icon"></i>
+                                    </div>
+                                    <!-- Floating career nodes -->
+                                    <div class="floating-node node-1" style="top: 10%; left: 20%;"><i data-lucide="code"></i><span>Dev</span></div>
+                                    <div class="floating-node node-2" style="top: 30%; right: 5%;"><i data-lucide="palette"></i><span>Design</span></div>
+                                    <div class="floating-node node-3" style="bottom: 15%; left: 10%;"><i data-lucide="database"></i><span>Data</span></div>
+                                    <div class="floating-node node-4" style="bottom: 25%; right: 25%;"><i data-lucide="trending-up"></i><span>Biz</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STATISTICS SECTION -->
+                    <div class="section-title-wrapper mt-40">
+                        <h2 class="section-title">System Insights</h2>
+                        <p class="section-subtitle">Real-time statistics from your current career track</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stats-card glass-card">
+                            <div class="stats-icon-wrapper red-glow">
+                                <i data-lucide="compass" class="stats-icon text-red"></i>
+                            </div>
+                            <div class="stats-info">
+                                <span class="stats-label">Careers Analyzed</span>
+                                <h3 class="stats-number" id="stat-careers">14</h3>
+                            </div>
+                            <div class="stats-progress-arrow positive">
+                                <i data-lucide="trending-up"></i>
+                                <span>+2 this week</span>
+                            </div>
+                        </div>
+                        <div class="stats-card glass-card">
+                            <div class="stats-icon-wrapper green-glow">
+                                <i data-lucide="activity" class="stats-icon text-green"></i>
+                            </div>
+                            <div class="stats-info">
+                                <span class="stats-label">Skills Tracked</span>
+                                <h3 class="stats-number" id="stat-skills">38</h3>
+                            </div>
+                            <div class="stats-progress-arrow positive">
+                                <i data-lucide="trending-up"></i>
+                                <span>+5 new</span>
+                            </div>
+                        </div>
+                        <div class="stats-card glass-card">
+                            <div class="stats-icon-wrapper gold-glow">
+                                <i data-lucide="award" class="stats-icon text-gold"></i>
+                            </div>
+                            <div class="stats-info">
+                                <span class="stats-label">Certificates Earned</span>
+                                <h3 class="stats-number" id="stat-certs">3</h3>
+                            </div>
+                            <div class="stats-progress-arrow positive">
+                                <i data-lucide="trending-up"></i>
+                                <span>In progress: 2</span>
+                            </div>
+                        </div>
+                        <div class="stats-card glass-card">
+                            <div class="stats-icon-wrapper blue-glow">
+                                <i data-lucide="zap" class="stats-icon text-blue"></i>
+                            </div>
+                            <div class="stats-info">
+                                <span class="stats-label">Matches Identified</span>
+                                <h3 class="stats-number" id="stat-matches">12</h3>
+                            </div>
+                            <div class="stats-progress-arrow neutral">
+                                <i data-lucide="minus"></i>
+                                <span>95% confidence</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VISUALIZE YOUR FUTURE FLAGSHIP SECTION -->
+                    <div class="section-title-wrapper mt-40">
+                        <h2 class="section-title text-glow-gold">Visualize Your Future</h2>
+                        <p class="section-subtitle">Generate an interactive galactic roadmap of any desired career goal instantly</p>
+                    </div>
+
+                    <div class="galaxy-viz-section glass-panel">
+                        <div class="galaxy-inputs">
+                            <div class="form-group flex-1">
+                                <label for="galaxy-career-input">Enter Target Career Goal</label>
+                                <div class="input-with-icon">
+                                    <i data-lucide="milestone"></i>
+                                    <input type="text" id="galaxy-career-input" placeholder="e.g., Lead AI Architect, UX Director, Growth Product Manager..." value="Data Scientist">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-glow" id="btn-generate-galaxy">
+                                <i data-lucide="sparkles"></i>
+                                <span>Generate Galaxy Map</span>
+                            </button>
+                        </div>
+
+                        <!-- Render Screen -->
+                        <div class="galaxy-map-container" id="galaxy-map-container">
+                            <div class="galaxy-map-placeholder" id="galaxy-map-placeholder">
+                                <div class="pulsing-radar"></div>
+                                <i data-lucide="orbit" class="big-icon animate-spin-slow"></i>
+                                <h3>Galactic Engine Ready</h3>
+                                <p>Provide a career goal above and activate the visualizer to map your milestones, salary trajectory, and required credentials.</p>
+                            </div>
+                            <!-- SVG container for rendering nodes and links -->
+                            <div class="galaxy-canvas-wrapper" id="galaxy-canvas-wrapper" style="display: none;">
+                                <div class="galaxy-top-controls">
+                                    <span class="galaxy-meta-info" id="galaxy-meta-title">Data Scientist Roadmap</span>
+                                    <div class="galaxy-zoom-controls">
+                                        <button class="zoom-btn" id="galaxy-zoom-in"><i data-lucide="plus"></i></button>
+                                        <button class="zoom-btn" id="galaxy-zoom-out"><i data-lucide="minus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="galaxy-visualizer" id="galaxy-visualizer">
+                                    <!-- Dynamic Nodes inserted here by JS -->
+                                    <svg class="galaxy-svg-connections" id="galaxy-svg-connections" width="100%" height="100%"></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Galaxy metrics details side cards -->
+                        <div class="galaxy-details-grid" id="galaxy-details-grid" style="display: none;">
+                            <div class="galaxy-detail-card glass-card">
+                                <h4>Estimated Timeframe</h4>
+                                <div class="large-metric" id="galaxy-timeframe">3.5 Years</div>
+                                <p class="metric-desc">Expected path duration based on your level and daily commit rate.</p>
+                            </div>
+                            <div class="galaxy-detail-card glass-card">
+                                <h4>Salary Trajectory</h4>
+                                <div class="large-metric gold-text" id="galaxy-salary">$85K - $175K</div>
+                                <p class="metric-desc">Average scaling for this role from entry to senior levels.</p>
+                            </div>
+                            <div class="galaxy-detail-card glass-card">
+                                <h4>Primary Skill Milestone</h4>
+                                <div class="large-metric text-green" id="galaxy-milestone">Machine Learning</div>
+                                <p class="metric-desc">Core specialization node that acts as the gating skill for advanced roles.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI FEATURES SHOWCASE -->
+                    <div class="section-title-wrapper mt-40">
+                        <h2 class="section-title">Core AI Modules</h2>
+                        <p class="section-subtitle">Intelligent subsystems driving your career development</p>
+                    </div>
+
+                    <div class="features-showcase-grid">
+                        <div class="feature-showcase-card glass-card">
+                            <div class="feature-icon-box"><i data-lucide="search"></i></div>
+                            <h3>AI Career Discovery</h3>
+                            <p>Matches core cognitive preferences, skill assets, and target lifestyles to high-impact career pathways.</p>
+                            <span class="feature-anim-tag">Dynamic Node Scan</span>
+                        </div>
+                        <div class="feature-showcase-card glass-card">
+                            <div class="feature-icon-box"><i data-lucide="map"></i></div>
+                            <h3>AI Skill Roadmaps</h3>
+                            <p>Prunes clutter and generates targeted sequential learning paths tailored for your learning pace.</p>
+                            <span class="feature-anim-tag">Pruned Graph Mapping</span>
+                        </div>
+                        <div class="feature-showcase-card glass-card">
+                            <div class="feature-icon-box"><i data-lucide="shuffle"></i></div>
+                            <h3>AI Career Transitions</h3>
+                            <p>Calculates overlap percentages between your current role and your dream pivot to maximize speed.</p>
+                            <span class="feature-anim-tag">Overlap Matrix Calc</span>
+                        </div>
+                        <div class="feature-showcase-card glass-card">
+                            <div class="feature-icon-box"><i data-lucide="user-check"></i></div>
+                            <h3>AI Mentor Simulator</h3>
+                            <p>Provides synthetic industry panels simulating tough interview panels and architectural questions.</p>
+                            <span class="feature-anim-tag">Natural Language Panel</span>
+                        </div>
+                        <div class="feature-showcase-card glass-card">
+                            <div class="feature-icon-box"><i data-lucide="radar"></i></div>
+                            <h3>AI Opportunity Match</h3>
+                            <p>Scrapes, grades, and filters live vacancies globally based on your verified project builds.</p>
+                            <span class="feature-anim-tag">Confidence Scoring</span>
+                        </div>
+                        <div class="feature-showcase-card glass-card">
+                            <div class="feature-icon-box"><i data-lucide="pie-chart"></i></div>
+                            <h3>AI Progress Analytics</h3>
+                            <p>Scans GitHub, LeetCode, and learning hours to dynamically calibrate your daily path multipliers.</p>
+                            <span class="feature-anim-tag">Velocity Tracker</span>
+                        </div>
+                        <div class="feature-showcase-card glass-card">
+                            <div class="feature-icon-box"><i data-lucide="terminal"></i></div>
+                            <h3>AI Project Reviewer</h3>
+                            <p>Gives line-by-line lint reviews, structural warnings, and optimization inputs on your source submittals.</p>
+                            <span class="feature-anim-tag">Lint Engine V3</span>
+                        </div>
+                        <div class="feature-showcase-card glass-card">
+                            <div class="feature-icon-box"><i data-lucide="bookmark-check"></i></div>
+                            <h3>AI Certification Audits</h3>
+                            <p>Inspects your progress portfolio to automatically unlock customized digital credentials.</p>
+                            <span class="feature-anim-tag">Credential Endorsement</span>
+                        </div>
+                    </div>
+
+                    <!-- FOOTER SECTION (inside dashboard main viewport) -->
+                    <footer class="app-footer">
+                        <div class="footer-top">
+                            <div class="footer-brand">
+                                <div class="logo-wrapper">
+                                    <div class="logo-icon"><i data-lucide="compass" class="green-text"></i></div>
+                                    <span class="logo-text">Path<span class="gold-text">AI</span></span>
+                                </div>
+                                <p class="footer-tagline">"From Career Confusion to Career Success."</p>
+                            </div>
+                            <div class="footer-links-grid">
+                                <div class="footer-link-group">
+                                    <h4>Company</h4>
+                                    <ul>
+                                        <li><a href="#">About Us</a></li>
+                                        <li><a href="#">Careers</a></li>
+                                        <li><a href="#">Press Kit</a></li>
+                                    </ul>
+                                </div>
+                                <div class="footer-link-group">
+                                    <h4>Features</h4>
+                                    <ul>
+                                        <li><a href="#">Simulations</a></li>
+                                        <li><a href="#">XP Gamification</a></li>
+                                        <li><a href="#">AI Code Review</a></li>
+                                    </ul>
+                                </div>
+                                <div class="footer-link-group">
+                                    <h4>Resources</h4>
+                                    <ul>
+                                        <li><a href="#">Community Forum</a></li>
+                                        <li><a href="#">API docs</a></li>
+                                        <li><a href="#">Status Page</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer-bottom">
+                            <p class="copyright-text">&copy; 2026 PathAI Inc. Built for premium career engineering.</p>
+                            <div class="footer-socials">
+                                <a href="#"><i data-lucide="twitter"></i></a>
+                                <a href="#"><i data-lucide="github"></i></a>
+                                <a href="#"><i data-lucide="linkedin"></i></a>
+                            </div>
+                        </div>
+                    </footer>
+                </section>
+
+
+                <!-- 2. AI CAREER ASSISTANT VIEW -->
+                <section id="view-ai-assistant" class="workspace-section">
+                    <div class="chat-workspace-grid">
+                        
+                        <!-- Left pane: Suggested Prompts & History -->
+                        <div class="chat-sidebar glass-panel">
+                            <h3>Quick Diagnostics</h3>
+                            <p class="panel-desc">Click any preset prompt to command the AI Assistant.</p>
+                            
+                            <div class="suggested-prompts">
+                                <button class="prompt-chip" data-prompt="What career suits me?">
+                                    <i data-lucide="sparkles"></i>
+                                    <span>What career suits me?</span>
+                                </button>
+                                <button class="prompt-chip" data-prompt="How do I become a Data Scientist?">
+                                    <i data-lucide="trending-up"></i>
+                                    <span>How do I become a Data Scientist?</span>
+                                </button>
+                                <button class="prompt-chip" data-prompt="Can I switch from Accounting to Product Design?">
+                                    <i data-lucide="shuffle"></i>
+                                    <span>Switch Accounting to UX Design?</span>
+                                </button>
+                                <button class="prompt-chip" data-prompt="What skills should I learn in 2026?">
+                                    <i data-lucide="map"></i>
+                                    <span>Top skills for 2026?</span>
+                                </button>
+                                <button class="prompt-chip" data-prompt="What remote jobs fit my profile?">
+                                    <i data-lucide="briefcase"></i>
+                                    <span>Remote job fits?</span>
+                                </button>
+                            </div>
+
+                            <div class="chat-history-block">
+                                <h4>Session History</h4>
+                                <ul class="history-list">
+                                    <li class="active"><i data-lucide="message-square"></i><span>Career Assessment #1</span></li>
+                                    <li><i data-lucide="message-square"></i><span>Resume Overlap Audit</span></li>
+                                    <li><i data-lucide="message-square"></i><span>Portfolio Project Setup</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right pane: Chat Feed -->
+                        <div class="chat-main glass-panel">
+                            
+                            <!-- Chat Log Feed -->
+                            <div class="chat-feed-viewport" id="chat-feed-viewport">
+                                <!-- Assistant Welcome message -->
+                                <div class="chat-message assistant">
+                                    <div class="msg-avatar"><i data-lucide="bot"></i></div>
+                                    <div class="msg-bubble">
+                                        <p>Hello Devin! I am PathAI, your career advisor. I can analyze match ratings, structure roadmap milestones, assess skill alignments, and check active hiring listings.</p>
+                                        <p>Select one of the quick diagnostics on the left or type your query below.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Loading indicator -->
+                            <div class="chat-typing-indicator" id="chat-typing-indicator" style="display: none;">
+                                <div class="indicator-dot"></div>
+                                <div class="indicator-dot"></div>
+                                <div class="indicator-dot"></div>
+                                <span>PathAI is analyzing profiles...</span>
+                            </div>
+
+                            <!-- Chat Input bar -->
+                            <div class="chat-input-container">
+                                <input type="text" id="chat-input" placeholder="Type a message or ask: 'How do I pivot into Cybersecurity?'...">
+                                <button class="btn btn-primary" id="chat-submit-btn">
+                                    <i data-lucide="send"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 3. CAREER SIMULATOR VIEW -->
+                <section id="view-career-simulator" class="workspace-section">
+                    <div class="simulator-layout">
+                        
+                        <!-- Configuration Side -->
+                        <div class="simulator-panel glass-panel">
+                            <h3>Simulation Matrix</h3>
+                            <p class="panel-desc">Configure metrics to project your trajectory, salary steps, and overall demand score.</p>
+                            
+                            <form class="simulator-form" id="simulator-form" onsubmit="return false;">
+                                <div class="form-group">
+                                    <label for="sim-career">Career Specialization</label>
+                                    <select id="sim-career" class="form-select">
+                                        <option value="Data Scientist">Data Scientist</option>
+                                        <option value="AI Research Engineer">AI Research Engineer</option>
+                                        <option value="Product Designer">Product Designer</option>
+                                        <option value="Cloud Solutions Architect">Cloud Solutions Architect</option>
+                                        <option value="Cybersecurity Analyst">Cybersecurity Analyst</option>
+                                        <option value="Fullstack Web Developer">Fullstack Web Developer</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="sim-country">Geographic Base</label>
+                                    <select id="sim-country" class="form-select">
+                                        <option value="Nigeria">Nigeria (NGN)</option>
+                                        <option value="United States">United States (USD)</option>
+                                        <option value="United Kingdom">United Kingdom (GBP)</option>
+                                        <option value="Remote Global">Remote (Global USD)</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="slider-label-row">
+                                        <label for="sim-experience">Years of Experience</label>
+                                        <span id="experience-val-display" class="gold-text">0 Years (Entry)</span>
+                                    </div>
+                                    <input type="range" id="sim-experience" class="form-slider" min="0" max="15" value="0">
+                                    <div class="slider-bounds">
+                                        <span>0 (Entry)</span>
+                                        <span>15 (Expert)</span>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary btn-glow w-100" id="btn-run-simulation">
+                                    <i data-lucide="play"></i>
+                                    <span>Run Simulation</span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Results Side -->
+                        <div class="simulator-results glass-panel">
+                            <div class="simulator-header-row">
+                                <h3>Simulation Outputs</h3>
+                                <div class="badge badge-accent" id="sim-badge-career">Data Scientist</div>
+                            </div>
+                            
+                            <!-- Outputs Grid -->
+                            <div class="sim-outputs-grid">
+                                
+                                <!-- Salary Card -->
+                                <div class="sim-card glass-card">
+                                    <h4>Projected Annual Income</h4>
+                                    <div class="sim-salary-figure gold-text" id="sim-salary-val">$45,000</div>
+                                    <div class="salary-ladder">
+                                        <div class="ladder-step" id="ladder-beg">
+                                            <span class="step-lbl">Beginner</span>
+                                            <span class="step-val">$45K</span>
+                                        </div>
+                                        <div class="ladder-step" id="ladder-int">
+                                            <span class="step-lbl">Intermediate</span>
+                                            <span class="step-val">$72K</span>
+                                        </div>
+                                        <div class="ladder-step" id="ladder-sen">
+                                            <span class="step-lbl">Senior</span>
+                                            <span class="step-val">$115K</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Growth Meter -->
+                                <div class="sim-card glass-card flex-row align-center">
+                                    <div class="gauge-placeholder">
+                                        <!-- Custom SVG Radial Chart for demand -->
+                                        <svg width="100" height="100" viewBox="0 0 100 100">
+                                            <circle cx="50" cy="50" r="40" stroke="#062216" stroke-width="8" fill="transparent" />
+                                            <circle id="sim-gauge-circle" cx="50" cy="50" r="40" stroke="#00E676" stroke-width="8" fill="transparent" 
+                                                    stroke-dasharray="251.2" stroke-dashoffset="62.8" />
+                                            <text x="50" y="55" font-family="Space Grotesk" font-weight="bold" font-size="18" fill="#FFF" text-anchor="middle" id="sim-gauge-text">80%</text>
+                                        </svg>
+                                    </div>
+                                    <div class="gauge-info">
+                                        <h4>Market Demand Score</h4>
+                                        <p id="sim-demand-desc">High global demand, driven by expansion in infrastructure analytics.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Growth Rate and Vacancies -->
+                                <div class="sim-card glass-card">
+                                    <h4>Growth & Opportunities</h4>
+                                    <div class="info-metric-pair-row">
+                                        <div class="info-metric-block">
+                                            <span class="label">Job Growth Rate</span>
+                                            <span class="value text-green" id="sim-growth-rate">+28% YoY</span>
+                                        </div>
+                                        <div class="info-metric-block">
+                                            <span class="label">Remote Vacancies</span>
+                                            <span class="value" id="sim-remote-vacancies">2.4K Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Career path flow visual -->
+                            <div class="simulator-flow-block">
+                                <h4>Futuristic Growth Flowchart</h4>
+                                <div class="career-flowchart" id="sim-career-flowchart">
+                                    <!-- Flowchart items generated by JavaScript -->
+                                    <div class="flowchart-step active">
+                                        <div class="step-number">1</div>
+                                        <span class="step-text">Student</span>
+                                    </div>
+                                    <div class="flowchart-arrow">→</div>
+                                    <div class="flowchart-step">
+                                        <div class="step-number">2</div>
+                                        <span class="step-text">Learn Skills</span>
+                                    </div>
+                                    <div class="flowchart-arrow">→</div>
+                                    <div class="flowchart-step">
+                                        <div class="step-number">3</div>
+                                        <span class="step-text">Build Projects</span>
+                                    </div>
+                                    <div class="flowchart-arrow">→</div>
+                                    <div class="flowchart-step">
+                                        <div class="step-number">4</div>
+                                        <span class="step-text">Internship</span>
+                                    </div>
+                                    <div class="flowchart-arrow">→</div>
+                                    <div class="flowchart-step">
+                                        <div class="step-number">5</div>
+                                        <span class="step-text">Junior Pro</span>
+                                    </div>
+                                    <div class="flowchart-arrow">→</div>
+                                    <div class="flowchart-step">
+                                        <div class="step-number">6</div>
+                                        <span class="step-text">Senior Pro</span>
+                                    </div>
+                                    <div class="flowchart-arrow">→</div>
+                                    <div class="flowchart-step">
+                                        <div class="step-number">7</div>
+                                        <span class="step-text">Expert</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 4. LEARNING HUB VIEW -->
+                <section id="view-learning-hub" class="workspace-section">
+                    <div class="learning-hub-controls">
+                        <div class="search-bar-wrapper">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="learning-search" placeholder="Search courses, skills, roadmaps...">
+                        </div>
+                        <div class="filter-chips-row" id="learning-category-filters">
+                            <button class="filter-chip active" data-category="all">All Categories</button>
+                            <button class="filter-chip" data-category="technology">Technology</button>
+                            <button class="filter-chip" data-category="design">Design</button>
+                            <button class="filter-chip" data-category="ai">Artificial Intelligence</button>
+                            <button class="filter-chip" data-category="data">Data Science</button>
+                            <button class="filter-chip" data-category="cybersecurity">Cybersecurity</button>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Netflix carousel section -->
+                    <div class="section-title-wrapper mt-30">
+                        <h3 class="section-title">AI Personalized Recommendations</h3>
+                        <p class="section-subtitle">Based on your level (Builder) and targets (Data Scientist)</p>
+                    </div>
+
+                    <div class="netflix-carousel-container">
+                        <div class="netflix-carousel-row" id="recommended-courses-carousel">
+                            <!-- Course cards injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Course Library Grid -->
+                    <div class="section-title-wrapper mt-40">
+                        <h3 class="section-title">Course Curriculum Library</h3>
+                    </div>
+
+                    <div class="courses-grid" id="courses-grid">
+                        <!-- Remaining courses injected here by JS -->
+                    </div>
+                </section>
+
+
+                <!-- 5. PROJECTS VIEW -->
+                <section id="view-projects" class="workspace-section">
+                    <div class="projects-layout-grid">
+                        
+                        <!-- Right Pane: Active Challenge system -->
+                        <div class="challenges-panel glass-panel">
+                            <div class="challenges-header-row">
+                                <h3>Project Challenges</h3>
+                                <div class="filter-chips-row">
+                                    <button class="filter-chip active" id="btn-challenge-all">All</button>
+                                    <button class="filter-chip" id="btn-challenge-pending">Pending</button>
+                                    <button class="filter-chip" id="btn-challenge-completed">Completed</button>
+                                </div>
+                            </div>
+
+                            <div class="challenges-list-grid" id="challenges-list-grid">
+                                <!-- Cards injected here -->
+                            </div>
+                        </div>
+
+                        <!-- Left Pane: AI Evaluation Console -->
+                        <div class="eval-console-panel glass-panel">
+                            <h3>AI Project Review Console</h3>
+                            <p class="panel-desc">Submit your project repositories or hosted deployment links for comprehensive syntax, structure, and functional AI audits.</p>
+                            
+                            <form class="eval-console-form" id="project-submit-form" onsubmit="return false;">
+                                <div class="form-group">
+                                    <label for="eval-project-select">Target Challenge</label>
+                                    <select id="eval-project-select" class="form-select">
+                                        <option value="Build a Portfolio Website">Build a Portfolio Website</option>
+                                        <option value="Design a Mobile App">Design a Mobile App</option>
+                                        <option value="Create a Data Dashboard">Create a Data Dashboard</option>
+                                        <option value="Build an AI Chatbot">Build an AI Chatbot</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="eval-repo-url">Repository Link (GitHub / GitLab)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="github"></i>
+                                        <input type="url" id="eval-repo-url" placeholder="https://github.com/username/project" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="eval-live-url">Live Deployment URL (Optional)</label>
+                                    <div class="input-with-icon">
+                                        <i data-lucide="external-link"></i>
+                                        <input type="url" id="eval-live-url" placeholder="https://project.vercel.app">
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary btn-glow w-100" id="btn-submit-project">
+                                    <i data-lucide="terminal"></i>
+                                    <span>Submit for AI Assessment</span>
+                                </button>
+                            </form>
+
+                            <!-- Live audit evaluation output -->
+                            <div class="eval-output-box" id="eval-output-box" style="display: none;">
+                                <div class="eval-output-header">
+                                    <div class="badge badge-accent">Review Status: Success</div>
+                                    <span class="eval-xp-award gold-text">+300 XP Awarded</span>
+                                </div>
+                                <div class="eval-output-content" id="eval-output-content">
+                                    <!-- Dynamic text output -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 6. CERTIFICATIONS VIEW -->
+                <section id="view-certifications" class="workspace-section">
+                    
+                    <div class="certifications-header-stats">
+                        <div class="cert-stat-card glass-card">
+                            <i data-lucide="check-circle" class="green-text"></i>
+                            <div>
+                                <h4>Verified Earned</h4>
+                                <span class="large-metric">3</span>
+                            </div>
+                        </div>
+                        <div class="cert-stat-card glass-card">
+                            <i data-lucide="loader" class="gold-text animate-spin-slow"></i>
+                            <div>
+                                <h4>Active In Progress</h4>
+                                <span class="large-metric">2</span>
+                            </div>
+                        </div>
+                        <div class="cert-stat-card glass-card">
+                            <i data-lucide="calendar" class="blue-text"></i>
+                            <div>
+                                <h4>Scheduled Assessments</h4>
+                                <span class="large-metric">1</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certificate Grid -->
+                    <div class="section-title-wrapper mt-40">
+                        <h3 class="section-title">Your Credentials Portfolio</h3>
+                        <p class="section-subtitle">Verified cryptographic skill credentials endorsed by PathAI</p>
+                    </div>
+
+                    <div class="cert-grid" id="cert-grid">
+                        <!-- Dynamic certificates injected here -->
+                    </div>
+                </section>
+
+
+                <!-- 7. PROGRESS TRACKER VIEW -->
+                <section id="view-progress-tracker" class="workspace-section">
+                    
+                    <div class="progress-split-layout">
+                        
+                        <!-- Gamified Streak/Level Box -->
+                        <div class="progress-left-pane glass-panel">
+                            <h3>Learning Standing</h3>
+                            
+                            <div class="gamified-level-badge">
+                                <div class="badge-ring">
+                                    <span class="level-big">5</span>
+                                </div>
+                                <div class="badge-details">
+                                    <h4>Level 5: Builder</h4>
+                                    <p>Earn 550 more XP to unlock <strong>Level 6: Specialist</strong></p>
+                                </div>
+                            </div>
+
+                            <div class="streak-details-box glass-card mt-20">
+                                <div class="streak-header">
+                                    <div class="streak-flame-wrapper">
+                                        <i data-lucide="flame" class="streak-icon active-streak animate-pulse"></i>
+                                        <span class="streak-num">12</span>
+                                    </div>
+                                    <div>
+                                        <h4>Active Daily Streak</h4>
+                                        <p>Maintain your streak multiplier. Next checkpoint in 13.5h.</p>
+                                    </div>
+                                </div>
+                                <div class="streak-week-calendar">
+                                    <div class="calendar-day complete"><span class="day-letter">M</span><i data-lucide="check"></i></div>
+                                    <div class="calendar-day complete"><span class="day-letter">T</span><i data-lucide="check"></i></div>
+                                    <div class="calendar-day complete"><span class="day-letter">W</span><i data-lucide="check"></i></div>
+                                    <div class="calendar-day complete"><span class="day-letter">T</span><i data-lucide="check"></i></div>
+                                    <div class="calendar-day complete"><span class="day-letter">F</span><i data-lucide="check"></i></div>
+                                    <div class="calendar-day complete"><span class="day-letter">S</span><i data-lucide="check"></i></div>
+                                    <div class="calendar-day active-today"><span class="day-letter">S</span><i data-lucide="flame"></i></div>
+                                </div>
+                            </div>
+
+                            <div class="goals-list-box mt-30">
+                                <h4>Active Goals</h4>
+                                <ul class="goals-list">
+                                    <li>
+                                        <div class="goal-info">
+                                            <span>Weekly: Build 2 Custom Projects</span>
+                                            <span class="goal-count">1/2</span>
+                                        </div>
+                                        <div class="progress-bar-container mini"><div class="progress-bar-fill" style="width: 50%"></div></div>
+                                    </li>
+                                    <li>
+                                        <div class="goal-info">
+                                            <span>Monthly: Finalize Python Certificate</span>
+                                            <span class="goal-count">85%</span>
+                                        </div>
+                                        <div class="progress-bar-container mini"><div class="progress-bar-fill" style="width: 85%"></div></div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Statistics/Charts Box -->
+                        <div class="progress-right-pane glass-panel">
+                            <h3>Analytics Dashboard</h3>
+                            <p class="panel-desc">XP Accumulation and Time Allocation across target competency domains</p>
+                            
+                            <!-- Custom Chart -->
+                            <div class="chart-container-box">
+                                <div class="chart-header-row">
+                                    <span>XP Velocity (Last 6 Weeks)</span>
+                                    <div class="chart-legend">
+                                        <span class="legend-color tech"></span><span>Tech</span>
+                                        <span class="legend-color data"></span><span>Data</span>
+                                    </div>
+                                </div>
+                                <div class="custom-bar-chart" id="progress-velocity-chart">
+                                    <!-- Custom bar representations -->
+                                    <div class="chart-bar-col">
+                                        <div class="bar-stacked">
+                                            <div class="segment data" style="height: 40px;" title="Data: 400 XP"></div>
+                                            <div class="segment tech" style="height: 50px;" title="Tech: 500 XP"></div>
+                                        </div>
+                                        <span class="bar-lbl">Wk 19</span>
+                                    </div>
+                                    <div class="chart-bar-col">
+                                        <div class="bar-stacked">
+                                            <div class="segment data" style="height: 50px;" title="Data: 500 XP"></div>
+                                            <div class="segment tech" style="height: 60px;" title="Tech: 600 XP"></div>
+                                        </div>
+                                        <span class="bar-lbl">Wk 20</span>
+                                    </div>
+                                    <div class="chart-bar-col">
+                                        <div class="bar-stacked">
+                                            <div class="segment data" style="height: 30px;" title="Data: 300 XP"></div>
+                                            <div class="segment tech" style="height: 40px;" title="Tech: 400 XP"></div>
+                                        </div>
+                                        <span class="bar-lbl">Wk 21</span>
+                                    </div>
+                                    <div class="chart-bar-col">
+                                        <div class="bar-stacked">
+                                            <div class="segment data" style="height: 80px;" title="Data: 800 XP"></div>
+                                            <div class="segment tech" style="height: 70px;" title="Tech: 700 XP"></div>
+                                        </div>
+                                        <span class="bar-lbl">Wk 22</span>
+                                    </div>
+                                    <div class="chart-bar-col">
+                                        <div class="bar-stacked">
+                                            <div class="segment data" style="height: 90px;" title="Data: 900 XP"></div>
+                                            <div class="segment tech" style="height: 90px;" title="Tech: 900 XP"></div>
+                                        </div>
+                                        <span class="bar-lbl">Wk 23</span>
+                                    </div>
+                                    <div class="chart-bar-col current-wk">
+                                        <div class="bar-stacked">
+                                            <div class="segment data" style="height: 110px;" title="Data: 1100 XP"></div>
+                                            <div class="segment tech" style="height: 100px;" title="Tech: 1000 XP"></div>
+                                        </div>
+                                        <span class="bar-lbl">Wk 24</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="skill-breakdown-list mt-30">
+                                <h4>Competency Mastery Breakdown</h4>
+                                <div class="skill-row">
+                                    <div class="skill-name-col"><span>Python Backend Programming</span></div>
+                                    <div class="skill-bar-col">
+                                        <div class="progress-bar-container"><div class="progress-bar-fill text-green-bg" style="width: 90%"></div></div>
+                                    </div>
+                                    <div class="skill-percent-col"><span>90% Mastered</span></div>
+                                </div>
+                                <div class="skill-row">
+                                    <div class="skill-name-col"><span>Statistical Analysis & EDA</span></div>
+                                    <div class="skill-bar-col">
+                                        <div class="progress-bar-container"><div class="progress-bar-fill text-green-bg" style="width: 75%"></div></div>
+                                    </div>
+                                    <div class="skill-percent-col"><span>75% Mastered</span></div>
+                                </div>
+                                <div class="skill-row">
+                                    <div class="skill-name-col"><span>Database Engineering (SQL/NoSQL)</span></div>
+                                    <div class="skill-bar-col">
+                                        <div class="progress-bar-container"><div class="progress-bar-fill text-green-bg" style="width: 60%"></div></div>
+                                    </div>
+                                    <div class="skill-percent-col"><span>60% Mastered</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 8. OPPORTUNITIES VIEW -->
+                <section id="view-opportunities" class="workspace-section">
+                    <div class="opportunities-header">
+                        <div class="search-bar-wrapper">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="opps-search" placeholder="Search vacancies, criteria, organizations...">
+                        </div>
+                        <div class="filter-chips-row" id="opps-category-filters">
+                            <button class="filter-chip active" data-type="all">All Matches</button>
+                            <button class="filter-chip" data-type="Internship">Internships</button>
+                            <button class="filter-chip" data-type="Remote Job">Remote Jobs</button>
+                            <button class="filter-chip" data-type="Scholarship">Scholarships</button>
+                            <button class="filter-chip" data-type="Fellowship">Fellowships</button>
+                            <button class="filter-chip" data-type="Competition">Competitions</button>
+                        </div>
+                    </div>
+
+                    <div class="section-title-wrapper mt-30">
+                        <h3 class="section-title">AI Matching Engine Output</h3>
+                        <p class="section-subtitle">Real-time matching based on verified skills, portfolio builds, and certified competence metrics</p>
+                    </div>
+
+                    <div class="opportunities-grid" id="opportunities-grid">
+                        <!-- Injected by JavaScript -->
+                    </div>
+                </section>
+
+
+                <!-- 9. COMMUNITY VIEW -->
+                <section id="view-community" class="workspace-section">
+                    <div class="community-layout-grid">
+                        
+                        <!-- Community Feed -->
+                        <div class="community-feed-panel glass-panel">
+                            <h3>Discussion Feed</h3>
+                            
+                            <div class="create-post-card glass-card">
+                                <textarea id="post-textarea" placeholder="Share your project milestone, ask for code help, or share a success story..."></textarea>
+                                <div class="create-post-actions">
+                                    <div class="post-meta-toggles">
+                                        <button class="meta-toggle-btn" title="Add Image"><i data-lucide="image"></i></button>
+                                        <button class="meta-toggle-btn" title="Add Link"><i data-lucide="link"></i></button>
+                                    </div>
+                                    <button class="btn btn-primary" id="btn-post-submit">
+                                        <i data-lucide="send"></i>
+                                        <span>Publish</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="posts-feed" id="posts-feed">
+                                <!-- Pre-populated posts -->
+                            </div>
+                        </div>
+
+                        <!-- Side panel: Leaderboards and clubs -->
+                        <div class="community-side-panel">
+                            
+                            <!-- Leaderboard card -->
+                            <div class="leaderboard-card glass-panel">
+                                <h3>Global Leaderboard</h3>
+                                <div class="leaderboard-tabs">
+                                    <button class="leaderboard-tab active" id="leader-tab-xp">Top XP</button>
+                                    <button class="leaderboard-tab" id="leader-tab-builders">Top Builders</button>
+                                </div>
+                                <ul class="leaderboard-list" id="leaderboard-list">
+                                    <!-- Injected by JS -->
+                                </ul>
+                            </div>
+
+                            <!-- Career Clubs -->
+                            <div class="clubs-card glass-panel mt-30">
+                                <h3>Active Study Hubs</h3>
+                                <ul class="clubs-list">
+                                    <li>
+                                        <div class="club-avatar"><i data-lucide="cpu" class="text-green"></i></div>
+                                        <div class="club-info">
+                                            <h4>Nigeria AI Builders</h4>
+                                            <span>450 Members • Active Now</span>
+                                        </div>
+                                        <button class="btn btn-secondary btn-sm">Join</button>
+                                    </li>
+                                    <li>
+                                        <div class="club-avatar"><i data-lucide="database" class="text-gold"></i></div>
+                                        <div class="club-info">
+                                            <h4>Data Science Guild</h4>
+                                            <span>210 Members • 14 learning</span>
+                                        </div>
+                                        <button class="btn btn-secondary btn-sm">Join</button>
+                                    </li>
+                                    <li>
+                                        <div class="club-avatar"><i data-lucide="layout" class="text-blue"></i></div>
+                                        <div class="club-info">
+                                            <h4>Global UX Founders</h4>
+                                            <span>670 Members • 8 vacancies</span>
+                                        </div>
+                                        <button class="btn btn-secondary btn-sm">Join</button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 10. SETTINGS VIEW -->
+                <section id="view-settings" class="workspace-section">
+                    <div class="settings-grid">
+                        
+                        <!-- Profile Card and Interest selector -->
+                        <div class="settings-panel glass-panel">
+                            <h3>Profile Matrix</h3>
+                            
+                            <form id="settings-profile-form" onsubmit="return false;">
+                                <div class="settings-avatar-edit-row">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100" alt="Avatar" id="settings-avatar-preview">
+                                    <div>
+                                        <h4>Upload Profile Avatar</h4>
+                                        <p>Supported file formats: PNG, JPG, WEBP. Max size 2MB.</p>
+                                        <button class="btn btn-secondary btn-sm mt-10">Upload Image</button>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group flex-1">
+                                        <label for="set-fullname">Full Name</label>
+                                        <input type="text" id="set-fullname" value="Devin Alabi">
+                                    </div>
+                                    <div class="form-group flex-1">
+                                        <label for="set-email">Email Address</label>
+                                        <input type="email" id="set-email" value="devin.alabi@pathai.io">
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group flex-1">
+                                        <label for="set-education">Education Standing</label>
+                                        <select id="set-education" class="form-select">
+                                            <option value="Undergraduate">Undergraduate Student</option>
+                                            <option value="Graduate" selected>Post-Graduate / Alumni</option>
+                                            <option value="Professional">Working Professional</option>
+                                            <option value="Switcher">Career Switcher</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group flex-1">
+                                        <label for="set-primary-goal">Target Career Goal</label>
+                                        <input type="text" id="set-primary-goal" value="Data Scientist">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Add Key Skill Tag</label>
+                                    <div class="tags-input-container">
+                                        <div class="tags-list" id="settings-tags-list">
+                                            <span class="tag">Python<button class="remove-tag-btn" type="button" data-tag="Python">&times;</button></span>
+                                            <span class="tag">SQL<button class="remove-tag-btn" type="button" data-tag="SQL">&times;</button></span>
+                                            <span class="tag">UX Research<button class="remove-tag-btn" type="button" data-tag="UX Research">&times;</button></span>
+                                        </div>
+                                        <input type="text" id="settings-new-tag-input" placeholder="Type tag and press enter...">
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary" id="btn-save-profile">Save System Config</button>
+                            </form>
+                        </div>
+
+                        <!-- System preferences -->
+                        <div class="settings-panel glass-panel">
+                            <h3>System Preferences</h3>
+                            
+                            <div class="preferences-block">
+                                <h4>Interface Themes</h4>
+                                <div class="theme-large-selector mt-10">
+                                    <button class="theme-card-option active" id="theme-opt-dark">
+                                        <div class="theme-preview dark-p"></div>
+                                        <span>Deep Emerald (Dark)</span>
+                                    </button>
+                                    <button class="theme-card-option" id="theme-opt-light">
+                                        <div class="theme-preview light-p"></div>
+                                        <span>White Minimalist (Light)</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="preferences-block mt-30">
+                                <h4>AI System Integration</h4>
+                                <ul class="toggle-list">
+                                    <li>
+                                        <div>
+                                            <h4>Enable Adaptive Learning Velocity</h4>
+                                            <p>Calibrate system course tracks dynamically based on submission schedules.</p>
+                                        </div>
+                                        <label class="switch-toggle">
+                                            <input type="checkbox" checked id="pref-adaptive">
+                                            <span class="switch-slider"></span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <div>
+                                            <h4>Weekly Matching Audits</h4>
+                                            <p>Deliver email matches for high-grade opportunity overlaps.</p>
+                                        </div>
+                                        <label class="switch-toggle">
+                                            <input type="checkbox" checked id="pref-weekly-emails">
+                                            <span class="switch-slider"></span>
+                                        </label>
+                                    </li>
+                                    <li>
+                                        <div>
+                                            <h4>Public Leaderboard Standing</h4>
+                                            <p>Allow other community nodes to inspect your profile metrics.</p>
+                                        </div>
+                                        <label class="switch-toggle">
+                                            <input type="checkbox" checked id="pref-public-profile">
+                                            <span class="switch-slider"></span>
+                                        </label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Certification Preview Modal -->
+    <div class="modal-overlay" id="cert-modal-overlay" style="display: none;">
+        <div class="modal-content certificate-modal-content glass-panel">
+            <button class="modal-close-btn" id="btn-close-cert-modal"><i data-lucide="x"></i></button>
+            <div class="cert-modal-body">
+                <div class="digital-cert-container" id="modal-digital-cert">
+                    <div class="cert-border-accent">
+                        <div class="cert-bg-glow"></div>
+                        <div class="cert-inner-body">
+                            <div class="cert-watermark"><i data-lucide="compass"></i></div>
+                            <div class="cert-header">
+                                <div class="cert-brand">Path<span class="gold-text">AI</span></div>
+                                <div class="cert-badge-stamp"><i data-lucide="shield-check"></i> Verified</div>
+                            </div>
+                            <div class="cert-main">
+                                <span class="cert-subtitle">CERTIFICATE OF COMPLETION</span>
+                                <h2 class="cert-recipient" id="cert-modal-recipient">Devin Alabi</h2>
+                                <p class="cert-text">has successfully satisfied all academic and practical requirements for completion of the professional-grade specialization</p>
+                                <h3 class="cert-track-name" id="cert-modal-title">Python Data Engineering Core</h3>
+                            </div>
+                            <div class="cert-footer">
+                                <div class="cert-date-block">
+                                    <span class="lbl">ISSUED ON</span>
+                                    <span class="val" id="cert-modal-date">June 2, 2026</span>
+                                </div>
+                                <div class="cert-auth-signature">
+                                    <div class="sig-line"></div>
+                                    <span class="lbl">PATHAI VERIFICATION HUB</span>
+                                    <span class="val">Credentials Code: PX-9843-DA</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cert-modal-actions">
+                    <button class="btn btn-secondary" id="btn-print-cert"><i data-lucide="download"></i> <span>Download PDF</span></button>
+                    <button class="btn btn-primary" id="btn-share-cert"><i data-lucide="share-2"></i> <span>Share Credential</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Entry -->
+    <script src="script.js"></script>
+</body>
+</html>
